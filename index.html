@@ -2,256 +2,679 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adelino Zunguza | Professional Portfolio</title>
-    <meta name="description" content="Professional portfolio of an Agricultural Engineer focused on agricultural operations, infrastructure, water resources and project management.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adelino Zunguza | Agricultural Engineer</title>
+<meta name="description" content="Professional portfolio of Adelino Zunguza, Agricultural Engineer focused on agricultural operations, infrastructure, water resources and engineering projects.">
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<style>
+:root {
+    --green: #173f35;
+    --green-light: #245b4b;
+    --gold: #c69b52;
+    --dark: #202b29;
+    --muted: #687570;
+    --light: #f4f6f3;
+    --white: #ffffff;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #263238;
-            line-height: 1.7;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        header {
-            background: #153b35;
-            color: white;
-            padding: 65px 20px;
-            text-align: center;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        header h1 {
-            font-size: 38px;
-            margin-bottom: 10px;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.7;
+}
 
-        header p {
-            color: #d5e5df;
-            font-size: 17px;
-        }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-        nav {
-            background: #102e29;
-            padding: 14px;
-            text-align: center;
-        }
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 12px;
-            font-size: 14px;
-        }
+/* NAVIGATION */
 
-        main {
-            max-width: 1050px;
-            margin: auto;
-            padding: 35px 20px;
-        }
+nav {
+    background: var(--white);
+    border-bottom: 1px solid #e8ece8;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
 
-        section {
-            margin-bottom: 45px;
-        }
+.nav-content {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
 
-        h2 {
-            color: #153b35;
-            margin-bottom: 18px;
-            font-size: 25px;
-        }
+.logo {
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
-        .project {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
-        }
+.nav-links {
+    display: flex;
+    gap: 25px;
+    font-size: 13px;
+    color: var(--muted);
+}
 
-        .project img {
-            width: 100%;
-            max-height: 430px;
-            object-fit: cover;
-            display: block;
-        }
+.nav-links a:hover {
+    color: var(--green-light);
+}
 
-        .project-content {
-            padding: 25px;
-        }
+/* HERO */
 
-        .project h3 {
-            color: #153b35;
-            margin-bottom: 10px;
-            font-size: 21px;
-        }
+.hero {
+    background: var(--green);
+    color: white;
+    padding: 105px 0 100px;
+    position: relative;
+    overflow: hidden;
+}
 
-        .tag {
-            display: inline-block;
-            background: #e7efec;
-            color: #24584b;
-            padding: 5px 10px;
-            border-radius: 4px;
-            margin: 12px 5px 12px 0;
-            font-size: 12px;
-        }
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    right: -120px;
+    top: -160px;
+}
 
-        .project-link {
-            display: inline-block;
-            background: #17634f;
-            color: white;
-            padding: 10px 18px;
-            text-decoration: none;
-            border-radius: 5px;
-            margin-top: 12px;
-        }
+.hero-content {
+    max-width: 780px;
+    position: relative;
+    z-index: 1;
+}
 
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+.eyebrow {
+    color: #dfc18c;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
 
-        footer {
-            background: #153b35;
-            color: white;
-            text-align: center;
-            padding: 25px;
-            font-size: 14px;
-        }
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+    letter-spacing: -1.5px;
+}
 
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 29px;
-            }
+.hero h1 span {
+    color: #d9bb84;
+}
 
-            nav a {
-                display: inline-block;
-                margin: 5px 8px;
-            }
-        }
-    </style>
+.hero-description {
+    color: #d4dfd9;
+    font-size: 17px;
+    max-width: 680px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #1f2c26;
+}
+
+.btn-primary:hover {
+    background: #dfbb79;
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,0.55);
+    color: white;
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 82px 0;
+}
+
+.section-label {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    color: var(--green);
+    font-size: clamp(27px, 4vw, 36px);
+    line-height: 1.25;
+    margin-bottom: 22px;
+}
+
+.section-intro {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-note {
+    background: var(--light);
+    border-left: 4px solid var(--gold);
+    padding: 30px;
+    color: var(--green);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* EXPERTISE */
+
+.expertise {
+    background: var(--light);
+}
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.expertise-card {
+    background: white;
+    padding: 27px;
+    border: 1px solid #e8ece8;
+    border-radius: 5px;
+}
+
+.expertise-number {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.expertise-card h3 {
+    color: var(--green);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.expertise-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* SKILLS */
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.skill {
+    padding: 9px 15px;
+    border: 1px solid #dce4df;
+    color: var(--green);
+    border-radius: 3px;
+    font-size: 13px;
+    background: white;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: #fff;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.project-card {
+    border: 1px solid #e6ebe7;
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+    transition: 0.25s;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(20,50,40,0.09);
+}
+
+.project-image {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-placeholder {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8efeb;
+    color: var(--green);
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.project-content {
+    padding: 26px;
+}
+
+.project-category {
+    color: #a77d37;
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.project-content h3 {
+    color: var(--green);
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 10px 0;
+}
+
+.project-content p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.project-link {
+    color: var(--green-light);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.project-link:hover {
+    color: #a77d37;
+}
+
+/* RESEARCH */
+
+.research {
+    background: var(--light);
+}
+
+.research-box {
+    border-left: 4px solid var(--gold);
+    padding: 10px 25px;
+    max-width: 850px;
+    margin-top: 25px;
+}
+
+.research-box h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.research-box p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--green);
+    color: white;
+    text-align: center;
+}
+
+.contact .section-title {
+    color: white;
+}
+
+.contact p {
+    color: #d4dfd9;
+    margin-bottom: 25px;
+}
+
+.contact a {
+    color: #e0c28e;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102e27;
+    color: #b9c8c0;
+    text-align: center;
+    padding: 23px;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .nav-content {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .about-grid,
+    .expertise-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .about-grid {
+        gap: 25px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <h1>Adelino Zunguza</h1>
-    <p>Agricultural Engineer | Agricultural Operations | Water Resources | Project Management</p>
-</header>
-
 <nav>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#research">Research</a>
-    <a href="#contact">Contact</a>
+    <div class="container nav-content">
+        <a href="#" class="logo">AZ.</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#research">Research</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
 </nav>
+
+<header class="hero">
+    <div class="container hero-content">
+        <p class="eyebrow">Agricultural Engineering · Operations · Infrastructure</p>
+        <h1>Engineering solutions for <span>agriculture</span> and natural resources.</h1>
+        <p class="hero-description">
+            I am an Agricultural Engineer focused on agricultural operations,
+            infrastructure, water resources and the application of engineering
+            and geospatial technologies to practical challenges.
+        </p>
+        <div class="hero-buttons">
+            <a class="btn btn-primary" href="#projects">Explore Projects</a>
+            <a class="btn btn-outline" href="https://github.com/adzunguza"
+               target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        </div>
+    </div>
+</header>
 
 <main>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            I am an Agricultural Engineer with a background in Agricultural
-            Hydraulics Engineering and Rural Water, with professional experience
-            in agricultural operations, infrastructure monitoring, water
-            resources and project coordination.
-        </p>
-        <p>
-            My work focuses on applying engineering principles, geospatial
-            technologies and data analysis to support practical decisions
-            in agricultural and infrastructure projects.
-        </p>
-    </section>
-
-    <section id="experience">
-        <h2>Professional Focus</h2>
-        <p>
-            Agricultural operations, land preparation, irrigation,
-            drainage, road maintenance, infrastructure development
-            and construction monitoring.
-        </p>
-    </section>
-
-    <section id="skills">
-        <h2>Technical Skills</h2>
-        <div class="skills">
-            <span class="tag">QGIS</span>
-            <span class="tag">ArcGIS Pro</span>
-            <span class="tag">Google Earth Engine</span>
-            <span class="tag">Microsoft Excel</span>
-            <span class="tag">Microsoft Project</span>
-            <span class="tag">GIS & Remote Sensing</span>
-            <span class="tag">Project Monitoring</span>
-            <span class="tag">Data Analysis</span>
+<section id="about">
+    <div class="container about-grid">
+        <div>
+            <p class="section-label">01 / About Me</p>
+            <h2 class="section-title">A practical approach to engineering and operations.</h2>
+            <p class="section-intro">
+                I hold a Bachelor's degree in Agricultural Hydraulics Engineering
+                and Rural Water. My professional interests and experience cover
+                agricultural operations, infrastructure development, water
+                management and project monitoring.
+            </p>
+            <br>
+            <p class="section-intro">
+                I use engineering principles, geospatial technologies and data
+                analysis to understand operational challenges, assess alternatives
+                and support informed decision-making.
+            </p>
         </div>
-    </section>
 
-    <section id="projects">
-        <h2>Featured Projects</h2>
+        <div class="about-note">
+            Combining engineering knowledge, field experience and analytical
+            tools to support practical and sustainable solutions.
+        </div>
+    </div>
+</section>
 
-        <article class="project">
-            <img src="https://github.com/adzunguza/infrastructure-dyke-risk-assessment/raw/main/final%20result.JPG"
-                 alt="Completed protective dyke">
-
-            <div class="project-content">
-                <h3>Infrastructure (Dyke) Risk Assessment & Project Monitoring</h3>
-
-                <p>
-                    An applied engineering case study involving geospatial
-                    risk assessment, engineering evaluation, construction
-                    monitoring, quality control and drone-based
-                    as-built documentation.
-                </p>
-
-                <span class="tag">Infrastructure</span>
-                <span class="tag">Risk Assessment</span>
-                <span class="tag">Construction Monitoring</span>
-                <span class="tag">Photogrammetry</span>
-
-                <br>
-
-                <a class="project-link"
-                   href="https://github.com/adzunguza/infrastructure-dyke-risk-assessment"
-                   target="_blank" rel="noopener noreferrer">
-                    View Project on GitHub →
-                </a>
-            </div>
-        </article>
-    </section>
-
-    <section id="research">
-        <h2>Research Interests</h2>
-        <p>
-            Geomorphological dynamics, environmental vulnerability,
-            river basin assessment, climate change, remote sensing
-            and GIS applications in natural resource monitoring.
+<section class="expertise" id="expertise">
+    <div class="container">
+        <p class="section-label">02 / Professional Focus</p>
+        <h2 class="section-title">Areas of expertise</h2>
+        <p class="section-intro">
+            Professional areas connecting agricultural production,
+            infrastructure and engineering management.
         </p>
-    </section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>
-            GitHub:
-            <a href="https://github.com/adzunguza">github.com/adzunguza</a>
+        <div class="expertise-grid">
+            <article class="expertise-card">
+                <div class="expertise-number">01</div>
+                <h3>Agricultural Operations</h3>
+                <p>Land preparation, irrigation, drainage, road maintenance
+                   and operational planning.</p>
+            </article>
+
+            <article class="expertise-card">
+                <div class="expertise-number">02</div>
+                <h3>Infrastructure & Engineering</h3>
+                <p>Infrastructure assessment, construction monitoring,
+                   quality control and execution tracking.</p>
+            </article>
+
+            <article class="expertise-card">
+                <div class="expertise-number">03</div>
+                <h3>Water & Natural Resources</h3>
+                <p>Water resources, spatial assessment, environmental
+                   monitoring and geospatial analysis.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="container">
+        <p class="section-label">03 / Technical Capabilities</p>
+        <h2 class="section-title">Tools and technologies</h2>
+        <p class="section-intro">
+            Software and technical methods used for engineering,
+            spatial analysis, planning and project monitoring.
         </p>
-        <p>
-            LinkedIn:
-            <a href="https://www.linkedin.com/in/adz124">Adelino Zunguza</a>
+
+        <div class="skills-list">
+            <span class="skill">QGIS</span>
+            <span class="skill">ArcGIS Pro</span>
+            <span class="skill">Google Earth Engine</span>
+            <span class="skill">Microsoft Excel</span>
+            <span class="skill">Microsoft Project</span>
+            <span class="skill">GIS & Remote Sensing</span>
+            <span class="skill">Data Analysis</span>
+            <span class="skill">Project Monitoring</span>
+            <span class="skill">Photogrammetry</span>
+        </div>
+    </div>
+</section>
+
+<section class="projects" id="projects">
+    <div class="container">
+        <p class="section-label">04 / Selected Work</p>
+        <h2 class="section-title">Featured projects</h2>
+        <p class="section-intro">
+            Selected engineering and geospatial applications,
+            combining practical challenges with technical analysis.
         </p>
-    </section>
+
+        <div class="project-grid">
+
+            <article class="project-card">
+                <img class="project-image"
+                     src="https://github.com/adzunguza/infrastructure-dyke-risk-assessment/raw/main/final%20result.JPG"
+                     alt="Completed protective dyke">
+
+                <div class="project-content">
+                    <p class="project-category">Infrastructure · Risk · Monitoring</p>
+                    <h3>Infrastructure (Dyke) Risk Assessment & Project Monitoring</h3>
+                    <p>
+                        An anonymised engineering case study involving river
+                        risk assessment, engineering evaluation, construction
+                        monitoring, quality control and drone-based
+                        as-built documentation.
+                    </p>
+                    <a class="project-link"
+                       href="https://github.com/adzunguza/infrastructure-dyke-risk-assessment"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore project on GitHub →
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-placeholder">GIS</div>
+                <div class="project-content">
+                    <p class="project-category">Remote Sensing · Agriculture</p>
+                    <h3>Agricultural Pivot Detection</h3>
+                    <p>
+                        Application of Sentinel-2 imagery and Google Earth
+                        Engine to identify circular irrigation pivots
+                        and support agricultural area mapping.
+                    </p>
+                    <span class="project-link">Technical project in development</span>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-placeholder">FLOOD</div>
+                <div class="project-content">
+                    <p class="project-category">GIS · Environmental Assessment</p>
+                    <h3>Flood Risk Assessment</h3>
+                    <p>
+                        Geospatial analysis supporting the assessment
+                        of flood vulnerability and environmental
+                        conditions in river basin contexts.
+                    </p>
+                    <span class="project-link">Technical project in development</span>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-placeholder">WATER</div>
+                <div class="project-content">
+                    <p class="project-category">Research · Natural Resources</p>
+                    <h3>Púnguè River Basin Research</h3>
+                    <p>
+                        Research on geomorphological dynamics and
+                        environmental vulnerability using remote
+                        sensing and GIS.
+                    </p>
+                    <span class="project-link">Research in development</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="research" id="research">
+    <div class="container">
+        <p class="section-label">05 / Academic Interests</p>
+        <h2 class="section-title">Research and development</h2>
+
+        <div class="research-box">
+            <h3>Geomorphological Dynamics and Environmental Vulnerability
+                of the Púnguè River Basin</h3>
+            <p>
+                Research applying remote sensing and Geographic Information
+                Systems to investigate geomorphological dynamics and
+                environmental vulnerability under climate change and
+                anthropogenic pressures.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container">
+        <p class="section-label">06 / Contact</p>
+        <h2 class="section-title">Let's connect.</h2>
+        <p>
+            For professional networking, engineering discussions
+            and project collaboration.
+        </p>
+        <a href="https://github.com/adzunguza"
+           target="_blank" rel="noopener noreferrer">
+            Visit my GitHub profile →
+        </a>
+    </div>
+</section>
 
 </main>
 
 <footer>
-    <p>© 2026 Adelino Zunguza | Professional Portfolio</p>
+    © 2026 Adelino Zunguza · Professional Portfolio
 </footer>
 
 </body>
